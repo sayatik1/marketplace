@@ -1,7 +1,7 @@
 package com.marketplace.service.impl;
 
-import com.marketplace.dto.CategoryRequestDto;
-import com.marketplace.dto.CategoryResponseDto;
+import com.marketplace.dto.category.CategoryRequestDto;
+import com.marketplace.dto.category.CategoryResponseDto;
 import com.marketplace.entity.Category;
 import com.marketplace.mapper.CategoryMapper;
 import com.marketplace.repository.CategoryRepository;
@@ -46,7 +46,8 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public List<CategoryResponseDto> getCategories(){
-        return categoryMapper.toDtoList(categoryRepository.findAll());
+        List<Category> rootCategories = categoryRepository.findAllByParentIsNull();
+        return categoryMapper.toDtoList(rootCategories);
     }
 
     @Override
@@ -57,8 +58,10 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public void deleteCategory(Long id){
-        Category category = categoryRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Parent category not found"));
+        Category category = categoryRepository.findById(id).orElseThrow();
+        if (!category.getChildren().isEmpty()) {
+            throw new IllegalStateException("You cannot delete a category that has subcategories!");
+        }
         categoryRepository.delete(category);
     }
 

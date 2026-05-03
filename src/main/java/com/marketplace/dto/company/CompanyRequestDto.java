@@ -1,4 +1,4 @@
-package com.marketplace.dto;
+package com.marketplace.dto.company;
 
 import lombok.Builder;
 import lombok.Getter;

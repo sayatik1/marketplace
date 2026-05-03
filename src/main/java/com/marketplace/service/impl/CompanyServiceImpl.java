@@ -1,7 +1,7 @@
 package com.marketplace.service.impl;
 
-import com.marketplace.dto.CompanyRequestDto;
-import com.marketplace.dto.CompanyResponseDto;
+import com.marketplace.dto.company.CompanyRequestDto;
+import com.marketplace.dto.company.CompanyResponseDto;
 import com.marketplace.entity.Company;
 import com.marketplace.entity.Roles;
 import com.marketplace.entity.User;
@@ -31,11 +31,17 @@ public class CompanyServiceImpl implements CompanyService {
     @Override
     public CompanyResponseDto createCompany(CompanyRequestDto dto, User currentUser) {
         Roles role = rolesRepository.findByName("ROLE_SELLER");
+        boolean isSeller = false;
 
         for(Roles r : currentUser.getRoles()){
             if(!r.getName().equals(role.getName())){
-                throw new IllegalStateException("You are not a seller");
+                isSeller = true;
+                break;
             }
+        }
+
+        if(!isSeller){
+            throw new IllegalStateException("You are not a seller");
         }
 
         if(companyRepository.findByName(dto.getName()) != null){
@@ -80,7 +86,11 @@ public class CompanyServiceImpl implements CompanyService {
         Company company = companyRepository.findById(companyId)
                 .orElseThrow(() -> new EntityNotFoundException("Company not found by id = " + companyId));
 
-        //.....
+        if (!company.getOwner().getId().equals(currentUser.getId())) {
+            throw new IllegalStateException("You are not the owner of this company");
+        }
+
+        companyRepository.delete(company);
     }
 
     @Override

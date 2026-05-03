@@ -1,7 +1,7 @@
 package com.marketplace.mapper;
 
-import com.marketplace.dto.ProductRequestDto;
-import com.marketplace.dto.ProductResponseDto;
+import com.marketplace.dto.product.ProductRequestDto;
+import com.marketplace.dto.product.ProductResponseDto;
 import com.marketplace.entity.Product;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;

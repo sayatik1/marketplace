@@ -1,8 +1,8 @@
 package com.marketplace.controller;
 
 
-import com.marketplace.dto.CategoryRequestDto;
-import com.marketplace.dto.CategoryResponseDto;
+import com.marketplace.dto.category.CategoryRequestDto;
+import com.marketplace.dto.category.CategoryResponseDto;
 import com.marketplace.service.CategoryService;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;

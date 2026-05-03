@@ -1,7 +1,7 @@
 package com.marketplace.controller;
 
-import com.marketplace.dto.ProductRequestDto;
-import com.marketplace.dto.ProductResponseDto;
+import com.marketplace.dto.product.ProductRequestDto;
+import com.marketplace.dto.product.ProductResponseDto;
 import com.marketplace.service.ProductService;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;

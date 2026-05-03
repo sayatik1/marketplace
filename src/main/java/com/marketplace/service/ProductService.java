@@ -1,11 +1,8 @@
 package com.marketplace.service;
 
-import com.marketplace.dto.ProductRequestDto;
-import com.marketplace.dto.ProductResponseDto;
-import com.marketplace.entity.Product;
-import org.springframework.stereotype.Service;
+import com.marketplace.dto.product.ProductRequestDto;
+import com.marketplace.dto.product.ProductResponseDto;
 
-import javax.print.attribute.standard.PrinterURI;
 import java.util.List;
 
 

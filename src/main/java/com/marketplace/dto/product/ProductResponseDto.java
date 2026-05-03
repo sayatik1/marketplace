@@ -1,4 +1,4 @@
-package com.marketplace.dto;
+package com.marketplace.dto.product;
 
 import lombok.Builder;
 import lombok.Getter;
@@ -7,9 +7,10 @@ import lombok.Setter;
 @Getter
 @Setter
 @Builder
-public class ProductRequestDto {
+public class ProductResponseDto {
+    private Long id;
     private String name;
     private String description;
 
-    private Long categoryId;
+    private String categoryName;
 }

@@ -1,10 +1,9 @@
 package com.marketplace.service;
 
-import com.marketplace.dto.UserDto;
-import com.marketplace.dto.UserPassword;
+import com.marketplace.dto.user.UserDto;
+import com.marketplace.dto.user.UserPassword;
 import com.marketplace.entity.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 

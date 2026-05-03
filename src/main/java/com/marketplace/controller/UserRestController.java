@@ -1,18 +1,16 @@
 package com.marketplace.controller;
 
-import com.marketplace.dto.UserDto;
-import com.marketplace.dto.UserPassword;
+import com.marketplace.dto.user.UserDto;
+import com.marketplace.dto.user.UserPassword;
 import com.marketplace.entity.User;
 import com.marketplace.service.UserService;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.stereotype.Controller;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.logging.Logger;
 
 @RestController
 @RequestMapping("/user")
@@ -37,6 +35,13 @@ public class UserRestController {
     public ResponseEntity<?> updatePassword(@RequestBody UserPassword userPassword){
         userService.updatePassword(userPassword);
         return ResponseEntity.ok("Password changed successfully");
+    }
+
+    @PreAuthorize("hasAnyRole('USER')")
+    @PostMapping("/become-seller")
+    public ResponseEntity<?> becomeSeller(@AuthenticationPrincipal User currentUser){
+        userService.becomeSeller(currentUser);
+        return ResponseEntity.ok("You became a seller");
     }
 
 

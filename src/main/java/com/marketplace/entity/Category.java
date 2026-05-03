@@ -3,6 +3,8 @@ package com.marketplace.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Entity
 @Getter
 @Setter
@@ -20,4 +22,7 @@ public class Category {
 
     @ManyToOne(fetch = FetchType.LAZY)
     private Category parent;
+
+    @OneToMany(mappedBy = "parent")
+    private List<Category> children;
 }

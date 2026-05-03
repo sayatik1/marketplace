@@ -1,9 +1,7 @@
 package com.marketplace.service;
 
-import com.marketplace.dto.CategoryRequestDto;
-import com.marketplace.dto.CategoryResponseDto;
-import com.marketplace.entity.Category;
-import org.springframework.stereotype.Service;
+import com.marketplace.dto.category.CategoryRequestDto;
+import com.marketplace.dto.category.CategoryResponseDto;
 
 import java.util.List;
 

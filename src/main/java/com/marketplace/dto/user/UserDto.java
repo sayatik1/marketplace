@@ -1,12 +1,8 @@
-package com.marketplace.dto;
+package com.marketplace.dto.user;
 
-import com.marketplace.entity.Roles;
-import jakarta.persistence.ManyToMany;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.util.List;
 
 @Getter
 @Setter

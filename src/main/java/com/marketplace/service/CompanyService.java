@@ -1,7 +1,7 @@
 package com.marketplace.service;
 
-import com.marketplace.dto.CompanyRequestDto;
-import com.marketplace.dto.CompanyResponseDto;
+import com.marketplace.dto.company.CompanyRequestDto;
+import com.marketplace.dto.company.CompanyResponseDto;
 import com.marketplace.entity.User;
 
 import java.util.List;

@@ -1,6 +1,6 @@
 package com.marketplace.mapper;
 
-import com.marketplace.dto.UserDto;
+import com.marketplace.dto.user.UserDto;
 import com.marketplace.entity.User;
 import org.mapstruct.Mapper;
 

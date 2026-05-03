@@ -1,7 +1,7 @@
 package com.marketplace.service.impl;
 
-import com.marketplace.dto.UserDto;
-import com.marketplace.dto.UserPassword;
+import com.marketplace.dto.user.UserDto;
+import com.marketplace.dto.user.UserPassword;
 import com.marketplace.entity.Roles;
 import com.marketplace.entity.User;
 import com.marketplace.mapper.UserMapper;
